@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.lab/
+.env*
+!.env.example
+public/models/*.onnx
+*.log
+artifacts/
+__pycache__/

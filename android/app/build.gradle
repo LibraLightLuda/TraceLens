@@ -1,0 +1,52 @@
+plugins { id 'com.android.application' }
+
+def signingFile = System.getenv('TRACELENS_KEYSTORE')
+def password = System.getenv('TRACELENS_SIGN_PASSWORD')
+android {
+    namespace 'io.github.libralightluda.tracelens'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'io.github.libralightluda.tracelens'
+        minSdk 28
+        targetSdk 36
+        versionCode 1
+        versionName '1.0.0'
+        ndk { abiFilters 'arm64-v8a','x86_64' }
+    }
+    if (signingFile && password) {
+        signingConfigs {
+            localRelease {
+                storeFile file(signingFile)
+                storePassword password
+                keyAlias 'tracelens'
+                keyPassword password
+            }
+        }
+        buildTypes.release.signingConfig signingConfigs.localRelease
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    androidResources { noCompress += ['onnx','wasm','woff2'] }
+    sourceSets.main.assets.srcDir '../../dist'
+    testOptions.unitTests.includeAndroidResources = true
+}
+dependencies {
+    implementation 'androidx.activity:activity:1.12.2'
+    implementation 'androidx.webkit:webkit:1.12.1'
+    implementation 'com.microsoft.onnxruntime:onnxruntime-android:1.31.1'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.16.1'
+}
+tasks.register('checkWebBundle') {
+    doLast {
+        def root = file('../../dist')
+        if (!new File(root, 'index.html').isFile()) throw new GradleException('Run npm run build first')
+        def hash = java.security.MessageDigest.getInstance('SHA-256')
+        new File(root, 'models/smaug.onnx').eachByte(1024 * 1024) { data, count -> hash.update(data, 0, count) }
+        if (hash.digest().encodeHex().toString() != '982222b91a85102fc7fadfce488c182afd9556f7166343f51606670724b951e6') throw new GradleException('Incorrect Smaug SHA-256')
+    }
+}
+preBuild.dependsOn checkWebBundle
+

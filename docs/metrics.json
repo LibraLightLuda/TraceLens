@@ -1,0 +1,204 @@
+{
+  "summary": {
+    "test0": [
+      2493,
+      101,
+      6,
+      36,
+      1347
+    ],
+    "test1": [
+      2493,
+      10,
+      1577,
+      915,
+      5
+    ],
+    "Qwen/Qwen3-14B-AWQ": [
+      517,
+      0,
+      238,
+      105,
+      1
+    ],
+    "Qwen/Qwen3-8B-AWQ": [
+      132,
+      3,
+      56,
+      51,
+      0
+    ],
+    "Qwen/Qwen2.5-7B-Instruct-AWQ": [
+      377,
+      3,
+      203,
+      84,
+      0
+    ],
+    "openai/gpt-oss-20b": [
+      765,
+      1,
+      689,
+      508,
+      0
+    ],
+    "microsoft/Phi-4-mini-instruct": [
+      702,
+      3,
+      391,
+      167,
+      4
+    ],
+    "ko0": [
+      350,
+      350,
+      0,
+      8,
+      0
+    ],
+    "ko1": [
+      350,
+      350,
+      13,
+      80,
+      0
+    ],
+    "hold0": [
+      1000,
+      1000,
+      0,
+      24,
+      0
+    ],
+    "hold1": [
+      1000,
+      999,
+      34,
+      217,
+      0
+    ],
+    "hat00": [
+      45,
+      0,
+      0,
+      3,
+      17
+    ],
+    "hat41": [
+      45,
+      0,
+      0,
+      3,
+      5
+    ],
+    "hat81": [
+      45,
+      0,
+      7,
+      9,
+      1
+    ]
+  },
+  "counts": {
+    "dbreal": [
+      16,
+      1,
+      14
+    ],
+    "dbreal real": [
+      16,
+      1,
+      14
+    ],
+    "ddb": [
+      16,
+      16,
+      0
+    ],
+    "ddb sd-1.x": [
+      16,
+      16,
+      0
+    ],
+    "alit2i": [
+      16,
+      11,
+      3
+    ],
+    "alit2i wan2.1-t2i-turbo": [
+      4,
+      4,
+      0
+    ],
+    "alit2i z-image-turbo": [
+      5,
+      3,
+      2
+    ],
+    "alit2i wan2.1-t2i-plus": [
+      3,
+      2,
+      0
+    ],
+    "alit2i qwen-image-2.1-pro": [
+      2,
+      1,
+      0
+    ],
+    "alit2i qwen-image-2.1-turbo": [
+      2,
+      1,
+      1
+    ],
+    "alieditreal": [
+      16,
+      0,
+      16
+    ],
+    "alieditreal real": [
+      16,
+      0,
+      16
+    ],
+    "aliedit": [
+      16,
+      1,
+      14
+    ],
+    "aliedit qwen-mt-image-2.0": [
+      2,
+      0,
+      2
+    ],
+    "aliedit wan2.7-image": [
+      4,
+      0,
+      3
+    ],
+    "aliedit qwen-image-3.0": [
+      4,
+      0,
+      4
+    ],
+    "aliedit wan2.7-image-pro": [
+      3,
+      0,
+      3
+    ],
+    "aliedit qwen-image-3.0-pro": [
+      3,
+      1,
+      2
+    ],
+    "dailyedit": [
+      16,
+      0,
+      14
+    ],
+    "dailyedit FLUX2-klein (dailybench edit)": [
+      16,
+      0,
+      14
+    ]
+  }
+}
