@@ -18,6 +18,12 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: analytics-source
+          sparse-checkout: apphub-visits.js
+          sparse-checkout-cone-mode: false
       - uses: actions/configure-pages@v5
       - name: Download and verify the public release
         env:
@@ -35,6 +41,30 @@ jobs:
           unzip -q "$ZIP" -d site
           test -s site/index.html
           test -s site/models/smaug.part2
+      - name: Add App Hub visits to verified site
+        run: |
+          cp analytics-source/apphub-visits.js site/apphub-visits.js
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          path = Path("site/index.html")
+          html = path.read_text(encoding="utf-8")
+          origin = "https://apphub-analytics.chrcra.workers.dev"
+          def extend_csp(match):
+              prefix, policy = match.groups()
+              if origin not in policy:
+                  if re.search(r"(?:^|;)\s*connect-src\s", policy):
+                      policy = re.sub(r"(connect-src\s+[^;]*)", lambda rule: rule[0] + " " + origin, policy)
+                  else:
+                      policy += "; connect-src 'self' " + origin
+              return prefix + policy + '"'
+          html = re.sub(r'(<meta\b[^>]*http-equiv="Content-Security-Policy"[^>]*content=")([^"]*)"', extend_csp, html, flags=re.I)
+          tag = '<script type="module" src="./apphub-visits.js"></script>'
+          if tag not in html:
+              html, count = re.subn(r"</body>", lambda match: "  " + tag + "\n" + match[0], html, count=1, flags=re.I)
+              assert count, "Missing closing body tag"
+          path.write_text(html, encoding="utf-8")
+          PY
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site
